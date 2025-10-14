@@ -4,8 +4,7 @@ import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.ca
 import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.cancelreservation.CancelReservationUseCase;
 import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.createreservation.CreateReservationCommand;
 import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.createreservation.CreateReservationUseCase;
-import com.germarna.patterns.command.hexagonalddd.shared.bus.api.CommandBus;
-import com.germarna.patterns.command.hexagonalddd.shared.bus.audit.service.CommandHistoryService;
+import com.germarna.patterns.command.hexagonalddd.shared.commandbus.api.CommandBus;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -23,8 +22,8 @@ public class ApplicationBoot {
 	}
 
 	@Bean
-	@ConditionalOnProperty(name = "app.startup-runner.enabled", havingValue = "true", matchIfMissing = false)
-	CommandLineRunner startupRunner(CommandBus commandBus, CreateReservationUseCase createReservationUseCase, CancelReservationUseCase cancelReservationUseCase, CommandHistoryService commandHistoryService) {
+    @ConditionalOnProperty(name = "app.startup-runner.enabled", havingValue = "true", matchIfMissing = false)
+	CommandLineRunner startupRunner(CommandBus commandBus, CreateReservationUseCase createReservationUseCase, CancelReservationUseCase cancelReservationUseCase) {
 		return args -> {
 			final UUID roomId = UUID.randomUUID();
 			final UUID guestId = UUID.randomUUID();
@@ -33,9 +32,6 @@ public class ApplicationBoot {
 
             UUID reservationId = commandBus.dispatch(new CreateReservationCommand(roomId, guestId, checkIn, checkOut));
             commandBus.dispatch(new CancelReservationCommand(reservationId));
-
-            System.out.println("\n=== HISTORY ===");
-            commandHistoryService.snapshot().forEach(System.out::println);
 		};
 	}
 }

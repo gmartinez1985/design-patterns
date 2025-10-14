@@ -2,30 +2,12 @@ app:
   startup-runner:
     enabled: true
 shared:
-  audit:
-    enabled: true
   bus:
     history:
       max-size: 500
 spring:
   application:
     name: CommandAndMedoatorPatternInUseCasesHexagonalDDD
-  datasource:
-    url: jdbc:h2:mem:auditdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ""
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-    properties:
-      hibernate.format_sql: true
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-
 logging:
   level:
-    com.germarna.patterns.command.hexagonalddd.shared.bus.core.logging: DEBUG
+    com.germarna.patterns.command.hexagonalddd.shared.bus: DEBUG
