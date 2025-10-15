@@ -1,5 +1,5 @@
 ## Sequence Diagram: Command Bus Workflow
-```plantuml
+```mermaid
 sequenceDiagram
 title CommandBus startup and execution (human-readable)
 
