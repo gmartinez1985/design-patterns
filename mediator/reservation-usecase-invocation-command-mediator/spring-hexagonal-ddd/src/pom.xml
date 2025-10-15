@@ -11,7 +11,7 @@
 	</parent>
 
 	<groupId>com.germarna.patterns.command.hexagonalddd</groupId>
-	<artifactId>reservation-usecase-invocation-command</artifactId>
+	<artifactId>reservation-usecase-invocation-command-mediator</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>Command+Mediator Example</name>
 	<description>
