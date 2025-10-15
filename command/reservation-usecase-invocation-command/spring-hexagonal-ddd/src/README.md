@@ -1,6 +1,5 @@
 ## Sequence Diagram: Command Bus Workflow
 ```plantuml
-@startuml
 sequenceDiagram
 title CommandBus startup and execution (human-readable)
 
