@@ -19,10 +19,7 @@ public final class LoggingUseCaseRegistryInterceptor implements UseCaseRegistry 
 
     @Override
     public void registerAll(List<UseCase<?, ?>> useCases) {
-        // 1) registra en el delegate (hará su selección de outermost)
         delegate.registerAll(useCases);
-
-        // 2) LOG solo si ESTE use case es el que quedó como handler para su command
         for (UseCase<?, ?> uc : useCases) {
             Class<?> cmdType = delegate.commandTypeOf(uc);
             delegate.findHandler(cmdType).ifPresent(registered -> {

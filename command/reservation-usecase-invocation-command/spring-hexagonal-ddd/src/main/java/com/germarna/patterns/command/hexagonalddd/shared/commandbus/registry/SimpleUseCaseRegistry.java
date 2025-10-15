@@ -42,8 +42,13 @@ public final class SimpleUseCaseRegistry implements UseCaseRegistry {
         return commandTypeResolver.resolveFor(useCase);
     }
 
-    @Override public String effectiveNameOf(UseCase<?, ?> uc) { return simpleName(uc.getClass()); }
-    @Override public String baseNameOf(UseCase<?, ?> uc) { return simpleName(unwrapBase(uc).getClass()); }
+    @Override public String effectiveNameOf(UseCase<?, ?> uc) {
+        return simpleName(uc.getClass());
+    }
+
+    @Override public String baseNameOf(UseCase<?, ?> uc) {
+        return simpleName(unwrapBase(uc).getClass());
+    }
 
     /* ===== helpers ===== */
 

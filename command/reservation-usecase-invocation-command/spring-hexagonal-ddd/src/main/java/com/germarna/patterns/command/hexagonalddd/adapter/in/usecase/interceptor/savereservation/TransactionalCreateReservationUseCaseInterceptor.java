@@ -1,4 +1,4 @@
-package com.germarna.patterns.command.hexagonalddd.adapter.in.usecase.decorator.savereservation;
+package com.germarna.patterns.command.hexagonalddd.adapter.in.usecase.interceptor.savereservation;
 
 import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.createreservation.CreateReservationCommand;
 import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.createreservation.CreateReservationUseCase;
@@ -6,9 +6,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
-public class TransactionalCreateReservationUseCaseDecorator extends BaseCreateReservationUseCaseDecorator {
+public class TransactionalCreateReservationUseCaseInterceptor extends BaseCreateReservationUseCaseInterceptor {
 
-    public TransactionalCreateReservationUseCaseDecorator(CreateReservationUseCase delegate) {
+    public TransactionalCreateReservationUseCaseInterceptor(CreateReservationUseCase delegate) {
         super(delegate);
     }
 

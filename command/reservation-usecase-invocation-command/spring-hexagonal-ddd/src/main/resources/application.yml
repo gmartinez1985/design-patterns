@@ -10,4 +10,4 @@ spring:
     name: CommandAndMedoatorPatternInUseCasesHexagonalDDD
 logging:
   level:
-    com.germarna.patterns.command.hexagonalddd.shared.bus: DEBUG
+    com.germarna.patterns.command.hexagonalddd.shared.commandbus: DEBUG

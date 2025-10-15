@@ -1,6 +1,6 @@
 package com.germarna.patterns.command.hexagonalddd.config.usecase;
 
-import com.germarna.patterns.command.hexagonalddd.adapter.in.usecase.decorator.cancelreservation.TransactionalCancelReservationUseCaseDecorator;
+import com.germarna.patterns.command.hexagonalddd.adapter.in.usecase.interceptor.cancelreservation.TransactionalCancelReservationUseCaseInterceptor;
 import com.germarna.patterns.command.hexagonalddd.application.domain.service.CancelReservationService;
 import com.germarna.patterns.command.hexagonalddd.application.port.in.usecase.cancelreservation.CancelReservationUseCase;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +21,6 @@ public class CancelReservationUseCaseConfig {
     @Primary
     public CancelReservationUseCase transactionalCancelReservationUseCase(
             @Qualifier("coreCancelReservationUseCase") CancelReservationUseCase core) {
-        return new TransactionalCancelReservationUseCaseDecorator(core);
+        return new TransactionalCancelReservationUseCaseInterceptor(core);
     }
 }

@@ -26,29 +26,25 @@ public class SimpleCommandBusConfig {
     @Bean
     public Clock clock() { return Clock.systemDefaultZone(); }
 
-    // --- Estrategia de resolución del tipo de Command ---
     @Bean
     public CommandTypeResolver commandTypeResolver() {
         return new JdkCommandTypeResolver();
     }
 
-    // --- Registry (core + logging por delegación) ---
     @Bean
     public UseCaseRegistry useCaseRegistry(CommandTypeResolver resolver,
                                            List<UseCase<?, ?>> useCases) {
-        UseCaseRegistry core = new SimpleUseCaseRegistry(List.of(), resolver); // vacío
+        UseCaseRegistry core = new SimpleUseCaseRegistry(List.of(), resolver);
         UseCaseRegistry logging = new LoggingUseCaseRegistryInterceptor(core);
-        logging.registerAll(useCases); // ahora sí: registra y loguea
+        logging.registerAll(useCases);
         return logging;
     }
 
-    // --- Resolver basado en el Registry ---
     @Bean
     public UseCaseResolver useCaseResolver(UseCaseRegistry registry) {
         return new SimpleUseCaseResolver(registry);
     }
 
-    // --- Cadena de CommandBus: core -> timing -> logging ---
     @Bean(name = "coreCommandBus")
     public CommandBus coreCommandBus(UseCaseResolver resolver) {
         return new SimpleCommandBus(resolver);
